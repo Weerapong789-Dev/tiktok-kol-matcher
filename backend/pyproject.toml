@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tiktok-kol-matcher"
+version = "0.1.0"
+description = "TikTok KOL matcher for the Thai market: Facebook brand profiling + TikTok KOL scoring pipeline"
+requires-python = ">=3.11"
+dynamic = ["dependencies", "optional-dependencies"]
+
+[tool.setuptools.dynamic]
+# requirements*.txt stay the single source of pinned versions (Docker installs from them too).
+dependencies = { file = ["requirements.txt"] }
+optional-dependencies.dev = { file = ["requirements-dev.txt"] }
+
+[tool.setuptools.packages.find]
+include = ["kol_matcher*"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+# pyflakes + pycodestyle errors + import sorting: correctness and tidiness, not style churn.
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["kol_matcher"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Run from backend/ without installing: makes `import kol_matcher` resolve.
+pythonpath = ["."]

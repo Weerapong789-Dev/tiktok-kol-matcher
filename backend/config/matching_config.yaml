@@ -1,0 +1,24 @@
+# "Trending" thresholds for TikTok search (see kol_matcher/scrapers/tiktok_scraper.py)
+trending_min_likes: 10000
+trending_max_age_days: 90
+
+# Reliability (4 Rs): engagement rate (as a percentage) at which reliability_r maxes out
+# at 1.0 (see kol_matcher/matching/ranking.py). 5% is a common "great" marketing benchmark.
+reliability_er_great_percent: 5.0
+
+# Reach & Retentiveness: a video counts as a "viral hit" at or above this many views.
+viral_view_threshold: 1000000
+
+# 4 Rs thresholds (0-1, same scale as relevance_r/reliability_r/reach_r/resonance_score):
+# the minimum score to count as "meeting the bar" for that R. Always computed as a
+# pass/fail badge per KOL (meets_relevance_threshold, meets_reliability_threshold, ...);
+# only excludes KOLs from the results if the web API/CLI caller opts into
+# filter_below_threshold (default off — see kol_matcher/matching/ranking.py). These are also exposed
+# as adjustable request fields (PipelineRequest.*_threshold) so a user can tighten/loosen
+# the bar per run without redeploying — these are just the defaults.
+relevance_threshold: 0.3
+# 0.6 = a 3% ("good") engagement rate / reliability_er_great_percent (5%) above —
+# keep in sync if you change reliability_er_great_percent.
+reliability_threshold: 0.6
+reach_threshold: 0.3
+resonance_threshold: 0.2

@@ -1,0 +1,59 @@
+# Secrets — real env files are never committed; only *.env.example templates are
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+env.txt
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+google-credentials.json
+service-account.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+node_modules/
+npm-debug.log*
+
+# Scraped/cached data (regeneratable, may contain personal data)
+data/
+
+# OS / editor / local tooling
+.DS_Store
+**/.DS_Store
+.vscode/
+.idea/
+.claude/
+*.swp
+*~
+*.bak
+*.tmp
+
+# Logs / coverage
+*.log
+.coverage
+htmlcov/
+.tox/
+*.tsbuildinfo

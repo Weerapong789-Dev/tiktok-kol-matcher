@@ -1,0 +1,15 @@
+# Build context is backend/. The Dockerfile only COPYs requirements.txt, kol_matcher/
+# and config/ explicitly; this keeps the context small and keeps secrets/data out.
+.venv
+venv
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+*.egg-info
+data
+examples
+tests
+.env
+.env.*

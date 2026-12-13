@@ -1,0 +1,39 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      # Host port is configurable; the container always listens on 8000.
+      - "${BACKEND_PORT:-8000}:8000"
+    env_file:
+      - .env
+    environment:
+      # Always use the named volume below, even if .env sets a host path for local runs.
+      KOL_MATCHER_DATA_DIR: /app/data
+    volumes:
+      # Cache is permanent by design (see README's Pipeline section) —
+      # a named volume keeps backend/data/cache/<brand_id>/ across container recreation instead of
+      # losing every scraped/Claude result on the next `docker compose up --build`.
+      - kol-matcher-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Baked into the JS bundle at build time — must be reachable from the browser,
+        # not just from inside the Docker network, since the frontend runs client-side.
+        # Defaults to the backend's published host port.
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:${BACKEND_PORT:-8000}}
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  kol-matcher-data:
