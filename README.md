@@ -1,7 +1,6 @@
 # TikTok KOL Matcher (Thailand)
 
-<!-- After creating the GitHub repo, replace <your-github-username>/<repo-name> in the CI badge. -->
-[![CI](https://github.com/<your-github-username>/<repo-name>/actions/workflows/ci.yml/badge.svg)](https://github.com/<your-github-username>/<repo-name>/actions/workflows/ci.yml)
+[![CI](https://github.com/Weerapong789-Dev/tiktok-kol-matcher/actions/workflows/ci.yml/badge.svg)](https://github.com/Weerapong789-Dev/tiktok-kol-matcher/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
